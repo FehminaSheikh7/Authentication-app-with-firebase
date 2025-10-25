@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut , GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-analytics.js";
 
 const firebaseConfig = {
@@ -15,6 +15,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+
 
 document.getElementById("signupBtn")?.addEventListener("click", () => {
     const email = document.getElementById("email").value;
@@ -38,6 +41,21 @@ document.getElementById("loginBtn")?.addEventListener("click", () => {
         })
         .catch(error => document.getElementById("message").innerText = error.message);
 });
+
+document.getElementById('googleSignInBtn')?.addEventListener("click", () => {
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      const user = result.user;
+      alert("Login Successfully!");
+      window.location.href = "welcome.html";
+    })
+    .catch((error) => {
+      alert(error.message);
+    });
+});
+
+
+
 export function logout() {
     signOut(auth)
         .then(() => {

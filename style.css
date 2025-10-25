@@ -1,8 +1,6 @@
 
 
-/* ===========================
-   🔁 GLOBAL RESET
-=========================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -10,9 +8,6 @@
     font-family: Arial, sans-serif;
 }
 
-/* ===========================
-   🌈 COMMON BODY BACKGROUND
-=========================== */
 body {
     height: 100vh;
     display: flex;
@@ -22,9 +17,7 @@ body {
     padding: 15px;
 }
 
-/* ===========================
-   🧾 LOGIN / SIGNUP FORM CONTAINER
-=========================== */
+
 div, .container {
     background: white;
     padding: 30px;
@@ -33,11 +26,12 @@ div, .container {
     border-radius: 12px;
     box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
     text-align: center;
+ 
 }
 
-/* ---------------------------
-   🔐 LOGIN / SIGNUP PAGE
---------------------------- */
+
+
+
 h1 {
     margin-bottom: 20px;
     color: #333;
@@ -52,7 +46,7 @@ input {
     font-size: 15px;
 }
 
-/* Buttons */
+
 #signupBtn, #loginBtn {
     width: 48%;
     padding: 12px;
@@ -121,18 +115,62 @@ input {
     background: #6200ea; 
 
 }
-@media (max-width: 480px) {
-    div {
-        width: 100%;
-        padding: 20px;
-    }
 
-    #signupBtn, #loginBtn {
-        width: 100%;
-        margin: 8px 0;
-    }
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #7b2ff7, #4facfe); /* same as other buttons */
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 10px auto;
+  width: 100%;
+  max-width: 320px;
+  transition: all 0.3s ease;
 }
 
+.google-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.google-btn:hover {
+  background: linear-gradient(135deg, #6200ea, #007bff); /* hover same as others */
+}
+
+
+
+
+@media (max-width: 480px) {
+  div {
+    width: 100%;
+    padding: 20px;
+  }
+
+  input,
+  #signupBtn,
+  #loginBtn,
+  .google-btn {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .google-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .google-btn img {
+    width: 18px;
+    height: 18px;
+  }
+}
 
 
     
